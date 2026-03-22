@@ -1,0 +1,43 @@
+{
+  "model_name": "Model 5 – Bidirectional GRU",
+  "description": "Stacked Bidirectional GRU. Reads sequences both forward and backward so every position has context from past and future tokens.",
+  "input": "Tokenized + padded sequences (MAX_VOCAB=20000, MAX_LEN=200)",
+  "architecture": {
+    "type": "Bidirectional GRU",
+    "total_params": 2670081,
+    "trainable_params": 2669953,
+    "non_trainable_params": 128,
+    "layers": [
+      { "layer": "Embedding",                "vocab": 20000, "dim": 128, "params": 2560000 },
+      { "layer": "Bidirectional(GRU)",        "units_per_dir": 64, "total_output": 128, "dropout": 0.3, "return_sequences": true, "params": 74496 },
+      { "layer": "Bidirectional(GRU)",        "units_per_dir": 32, "total_output": 64, "dropout": 0.3, "params": 31104 },
+      { "layer": "Dense",                    "units": 64, "activation": "relu", "params": 4160 },
+      { "layer": "BatchNormalization",        "params": 256 },
+      { "layer": "Dropout",                  "rate": 0.5, "params": 0 },
+      { "layer": "Dense (output)",            "units": 1, "activation": "sigmoid", "params": 65 }
+    ]
+  },
+  "optimization_techniques": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "batch_normalization": true,
+    "gru_dropout": 0.3,
+    "dense_dropout": 0.5,
+    "batch_size": 128,
+    "early_stopping": { "monitor": "val_loss", "patience": 5 },
+    "reduce_lr_on_plateau": { "factor": 0.5, "patience": 3, "min_lr": 1e-6 },
+    "epochs_trained": 6,
+    "note": "recurrent_dropout removed due to Apple Silicon Metal GPU incompatibility"
+  },
+  "test_metrics": {
+    "accuracy": 0.8497,
+    "f1_score": 0.8565,
+    "roc_auc": 0.9280
+  },
+  "per_class_metrics": {
+    "negative (0)": { "precision": 0.8798, "recall": 0.8080, "f1": 0.8423, "support": 2463 },
+    "positive (1)": { "precision": 0.8246, "recall": 0.8910, "f1": 0.8565, "support": 2495 }
+  }
+}

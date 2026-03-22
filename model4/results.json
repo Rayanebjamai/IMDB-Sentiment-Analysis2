@@ -1,0 +1,42 @@
+{
+  "model_name": "Model 4 – LSTM",
+  "description": "Stacked LSTM. Did not converge on Apple Silicon (M1/M2/M3) due to Metal GPU backend incompatibility with LSTM layers. Accuracy stuck at ~50% (random baseline).",
+  "input": "Tokenized + padded sequences (MAX_VOCAB=20000, MAX_LEN=200)",
+  "architecture": {
+    "type": "Stacked LSTM",
+    "total_params": 2745217,
+    "trainable_params": 2745217,
+    "non_trainable_params": 0,
+    "layers": [
+      { "layer": "Embedding",      "vocab": 20000, "dim": 128, "params": 2560000 },
+      { "layer": "LSTM",           "units": 128, "dropout": 0.3, "return_sequences": true, "params": 131584 },
+      { "layer": "LSTM",           "units": 64, "dropout": 0.3, "params": 49408 },
+      { "layer": "Dense",          "units": 64, "activation": "relu", "params": 4160 },
+      { "layer": "Dropout",        "rate": 0.4, "params": 0 },
+      { "layer": "Dense (output)", "units": 1, "activation": "sigmoid", "params": 65 }
+    ]
+  },
+  "optimization_techniques": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "dropout": 0.3,
+    "dense_dropout": 0.4,
+    "batch_size": 128,
+    "early_stopping": { "monitor": "val_loss", "patience": 5 },
+    "reduce_lr_on_plateau": { "factor": 0.5, "patience": 3, "min_lr": 1e-6 },
+    "epochs_trained": 8,
+    "note": "recurrent_dropout removed due to Apple Silicon Metal GPU incompatibility"
+  },
+  "test_metrics": {
+    "accuracy": 0.5032,
+    "f1_score": 0.6695,
+    "roc_auc": 0.4917
+  },
+  "per_class_metrics": {
+    "negative (0)": { "precision": 0.0, "recall": 0.0, "f1": 0.0, "support": 2463 },
+    "positive (1)": { "precision": 0.5032, "recall": 1.0, "f1": 0.6695, "support": 2495 }
+  },
+  "known_issue": "The LSTM model failed to learn on Apple Silicon with tensorflow-metal. The model predicted class 1 (positive) for all inputs, achieving only random baseline accuracy of ~50%. This is a hardware/driver compatibility issue with the Metal GPU backend and LSTM layers, not a model design issue."
+}

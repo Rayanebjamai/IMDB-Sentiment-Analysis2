@@ -1,0 +1,6 @@
+{
+  "model": "Model 2 Deep MLP",
+  "accuracy": 0.8509,
+  "roc_auc": 0.9418,
+  "f1": 0.8417
+}

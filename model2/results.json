@@ -1,0 +1,46 @@
+{
+  "model_name": "Model 2 – Deep MLP with Embedding",
+  "description": "Keras MLP that learns word embeddings from scratch, followed by GlobalAveragePooling and deep Dense layers with BatchNormalization and Dropout.",
+  "input": "Tokenized + padded sequences (MAX_VOCAB=20000, MAX_LEN=200)",
+  "architecture": {
+    "type": "Deep MLP with Embedding",
+    "total_params": 1339393,
+    "trainable_params": 1338625,
+    "non_trainable_params": 768,
+    "layers": [
+      { "layer": "Embedding",              "vocab": 20000, "dim": 64, "params": 1280000 },
+      { "layer": "GlobalAveragePooling1D",  "params": 0 },
+      { "layer": "Dense",                  "units": 256, "params": 16640 },
+      { "layer": "BatchNormalization",      "params": 1024 },
+      { "layer": "Activation (ReLU)",       "params": 0 },
+      { "layer": "Dropout",                "rate": 0.5, "params": 0 },
+      { "layer": "Dense",                  "units": 128, "params": 32896 },
+      { "layer": "BatchNormalization",      "params": 512 },
+      { "layer": "Activation (ReLU)",       "params": 0 },
+      { "layer": "Dropout",                "rate": 0.4, "params": 0 },
+      { "layer": "Dense",                  "units": 64, "activation": "relu", "params": 8256 },
+      { "layer": "Dense (output)",          "units": 1, "activation": "sigmoid", "params": 65 }
+    ]
+  },
+  "optimization_techniques": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "batch_normalization": true,
+    "dropout": [0.5, 0.4],
+    "batch_size": 128,
+    "early_stopping": { "monitor": "val_loss", "patience": 5 },
+    "reduce_lr_on_plateau": { "factor": 0.5, "patience": 3, "min_lr": 1e-6 },
+    "epochs_trained": 7
+  },
+  "test_metrics": {
+    "accuracy": 0.8509,
+    "f1_score": 0.8417,
+    "roc_auc": 0.9418
+  },
+  "per_class_metrics": {
+    "negative (0)": { "precision": 0.8094, "recall": 0.9156, "f1": 0.8592, "support": 2463 },
+    "positive (1)": { "precision": 0.9042, "recall": 0.7872, "f1": 0.8417, "support": 2495 }
+  }
+}

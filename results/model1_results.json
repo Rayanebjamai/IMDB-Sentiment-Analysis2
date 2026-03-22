@@ -1,0 +1,6 @@
+{
+  "model": "MLP_Momentum",
+  "accuracy": 0.7632,
+  "roc_auc": 0.8471,
+  "f1": 0.7656
+}

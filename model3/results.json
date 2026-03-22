@@ -1,0 +1,46 @@
+{
+  "model_name": "Model 3 – 1D CNN",
+  "description": "1D Convolutional Neural Network. Conv filters act as n-gram detectors learning local text patterns, followed by GlobalMaxPooling.",
+  "input": "Tokenized + padded sequences (MAX_VOCAB=20000, MAX_LEN=200)",
+  "architecture": {
+    "type": "1D CNN",
+    "total_params": 2694369,
+    "trainable_params": 2693985,
+    "non_trainable_params": 384,
+    "layers": [
+      { "layer": "Embedding",         "vocab": 20000, "dim": 128, "params": 2560000 },
+      { "layer": "Conv1D",            "filters": 128, "kernel": 5, "padding": "same", "params": 82048 },
+      { "layer": "BatchNormalization","params": 512 },
+      { "layer": "MaxPooling1D",      "pool_size": 2, "output_shape": "(None, 100, 128)" },
+      { "layer": "Conv1D",            "filters": 64, "kernel": 5, "padding": "same", "params": 41024 },
+      { "layer": "BatchNormalization","params": 256 },
+      { "layer": "MaxPooling1D",      "pool_size": 2, "output_shape": "(None, 50, 64)" },
+      { "layer": "Conv1D",            "filters": 32, "kernel": 3, "padding": "same", "params": 6176 },
+      { "layer": "GlobalMaxPooling1D","output_shape": "(None, 32)" },
+      { "layer": "Dense",             "units": 128, "activation": "relu", "params": 4224 },
+      { "layer": "Dropout",           "rate": 0.5, "params": 0 },
+      { "layer": "Dense (output)",    "units": 1, "activation": "sigmoid", "params": 129 }
+    ]
+  },
+  "optimization_techniques": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "beta_1": 0.9,
+    "beta_2": 0.999,
+    "batch_normalization": true,
+    "dropout": [0.5],
+    "batch_size": 128,
+    "early_stopping": { "monitor": "val_loss", "patience": 5 },
+    "reduce_lr_on_plateau": { "factor": 0.5, "patience": 3, "min_lr": 1e-6 },
+    "epochs_trained": 7
+  },
+  "test_metrics": {
+    "accuracy": 0.8413,
+    "f1_score": 0.8563,
+    "roc_auc": 0.9353
+  },
+  "per_class_metrics": {
+    "negative (0)": { "precision": 0.9237, "recall": 0.7418, "f1": 0.8228, "support": 2463 },
+    "positive (1)": { "precision": 0.7866, "recall": 0.9395, "f1": 0.8563, "support": 2495 }
+  }
+}

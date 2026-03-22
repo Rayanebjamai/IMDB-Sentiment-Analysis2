@@ -1,0 +1,6 @@
+{
+  "model": "Model 5 BiGRU",
+  "accuracy": 0.8497,
+  "roc_auc": 0.928,
+  "f1": 0.8565
+}

@@ -1,0 +1,39 @@
+{
+  "model_name": "Model 1 – Improved MLP (NumPy)",
+  "description": "Custom NumPy MLP trained on 2 lexicon features (VADER + TextBlob). Extends Assignment 1 baseline with Momentum, Learning Rate Decay, and Mini-batch GD.",
+  "input_features": ["vader_score", "textblob_score"],
+  "architecture": {
+    "type": "MLP",
+    "total_params": 65,
+    "layers": [
+      { "layer": "Input",  "units": 2 },
+      { "layer": "Dense",  "units": 16, "activation": "relu", "init": "He" },
+      { "layer": "Output", "units": 1,  "activation": "sigmoid" }
+    ]
+  },
+  "optimization_techniques": {
+    "optimizer": "SGD with Momentum",
+    "momentum_beta": 0.9,
+    "learning_rate_decay": "alpha = alpha_0 / (1 + decay_rate * epoch)",
+    "initial_lr": 0.1,
+    "decay_rate": 0.01,
+    "batch_size": 64,
+    "mini_batch_shuffle": true
+  },
+  "hyperparameters": {
+    "epochs": 300,
+    "hidden_units": 16,
+    "seed": 42
+  },
+  "test_metrics": {
+    "accuracy": 0.7632,
+    "precision": 0.7628,
+    "recall": 0.7683,
+    "f1_score": 0.7656,
+    "roc_auc": 0.8471
+  },
+  "per_class_metrics": {
+    "negative (0)": { "precision": 0.7636, "recall": 0.7580, "f1": 0.7608, "support": 2463 },
+    "positive (1)": { "precision": 0.7628, "recall": 0.7683, "f1": 0.7656, "support": 2495 }
+  }
+}

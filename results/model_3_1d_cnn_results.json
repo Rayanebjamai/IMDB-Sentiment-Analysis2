@@ -1,0 +1,6 @@
+{
+  "model": "Model 3 1D CNN",
+  "accuracy": 0.8413,
+  "roc_auc": 0.9353,
+  "f1": 0.8563
+}

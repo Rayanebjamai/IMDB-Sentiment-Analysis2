@@ -1,0 +1,6 @@
+{
+  "model": "Model 4 LSTM",
+  "accuracy": 0.5032,
+  "roc_auc": 0.4917,
+  "f1": 0.6695
+}
